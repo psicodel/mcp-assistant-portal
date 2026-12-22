@@ -427,8 +427,9 @@
           <tr><td><strong>Riesgo del inversionista</strong></td><td>Bajo (desembolso condicionado a hitos verificables)</td><td>Alto (fuerte inversión antes de validar demanda)</td></tr>
         </tbody>
       </table>
-      <h3>Capa de Seguridad Reforzada (Autenticación 2FA)</h3>
+      <h3>Capa de Seguridad Reforzada (Autenticación 2FA y Blindaje de Claves API)</h3>
       <p>Como la aplicación interactúa con proyectos y credenciales locales, se contempla <strong>verificación en dos pasos (2FA)</strong> al activar la licencia o desbloquear tokens cifrados: validación por correo o código temporal (TOTP/app autenticadora) vinculada al servicio de licencias antes de permitir el acceso a los servidores MCP.</p>
+      <p style="margin-top: 8px;">Adicionalmente, los <strong>conectores y claves API</strong> (incluidos servicios complejos o de video tipo Google Flow) se encapsulan en <strong>módulos adaptadores aislados</strong> con bóveda cifrada en el llavero del sistema (cero claves en texto plano), normalización de errores, etiquetado <em>Estable / Experimental</em> y sanitización automática de logs para reducir riesgos operativos y de soporte.</p>
       <h3>Cronograma de Ejecución y Desembolso por Hitos (Tramos)</h3>
       <p>Para reducir el riesgo del inversionista y reconocer el trabajo del <strong>fundador/generador de la idea</strong> y del <strong>equipo de desarrollo</strong>, el capital se libera por tramos conforme se cumplen metas verificables:</p>
       <table>
