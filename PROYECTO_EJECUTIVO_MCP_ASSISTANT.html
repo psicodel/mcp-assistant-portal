@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MCP Assistant — Documento Ejecutivo de Proyección</title>
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --card: #121826;
+      --card-2: #0e1420;
+      --border: #232d42;
+      --text: #e6ecf5;
+      --muted: #93a1b8;
+      --accent: #38bdf8;
+      --accent-2: #34d399;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at top right, #132038 0%, var(--bg) 45%);
+      color: var(--text);
+      line-height: 1.65;
+      padding-bottom: 64px;
+    }
+    header {
+      border-bottom: 1px solid var(--border);
+      background: rgba(11, 15, 23, 0.9);
+      backdrop-filter: blur(8px);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .nav {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand { font-weight: 700; color: var(--text); text-decoration: none; font-size: 16px; }
+    .brand span { color: var(--accent); }
+    .nav-links { display: flex; gap: 10px; flex-wrap: wrap; }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 13px;
+      padding: 6px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--card-2);
+    }
+    .nav-links a:hover, .nav-links a.active {
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+    .container {
+      max-width: 1020px;
+      margin: 36px auto 0;
+      padding: 0 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+    .hero {
+      background: rgba(18, 24, 38, 0.92);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 36px 40px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.4);
+    }
+    .tag {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    h1 { font-size: 36px; line-height: 1.15; letter-spacing: -0.02em; margin-bottom: 10px; }
+    h2 { font-size: 22px; color: var(--text); margin-bottom: 14px; }
+    h3 { font-size: 16px; color: var(--accent); margin: 14px 0 6px; }
+    p, li { color: #cfd8e6; font-size: 15px; }
+    .meta { color: var(--muted); font-size: 14px; }
+    section.card {
+      background: rgba(18, 24, 38, 0.9);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px 32px;
+    }
+    section.card.highlight { border-color: rgba(52, 211, 153, 0.45); }
+    ul, ol { padding-left: 22px; display: flex; flex-direction: column; gap: 8px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 12px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 12px; }
+    .subcard {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+    }
+    .subcard.accent { border-color: rgba(52, 211, 153, 0.45); }
+    code {
+      background: #0b1120;
+      color: var(--accent-2);
+      padding: 2px 6px;
+      border-radius: 5px;
+      font-size: 13px;
+      font-family: Consolas, "Cascadia Code", monospace;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 12px;
+      font-size: 14px;
+    }
+    th, td {
+      text-align: left;
+      padding: 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th { color: var(--accent); background: var(--card-2); font-weight: 600; }
+    .flow {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin: 14px 0 18px;
+    }
+    .step {
+      flex: 1;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 10px;
+      text-align: center;
+      font-size: 13px;
+    }
+    .step strong { display: block; color: var(--accent-2); margin-bottom: 4px; font-size: 14px; }
+    .arrow { color: var(--muted); font-size: 18px; }
+    @media (max-width: 760px) {
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+      .flow { flex-direction: column; }
+      .hero, section.card { padding: 22px; }
+      h1 { font-size: 28px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav">
+      <a class="brand" href="PRESENTACION_MCP_ASSISTANT.html">MCP <span>Assistant</span></a>
+      <nav class="nav-links">
+        <a class="active" href="PROYECTO_EJECUTIVO_MCP_ASSISTANT.html">Documento Ejecutivo</a>
+        <a href="GUIA_TECNICA_COLABORADOR.html">Guía Técnica</a>
+        <a href="PRESENTACION_MCP_ASSISTANT.html">Presentación</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="hero">
+      <span class="tag">Documento Ejecutivo · Inversionistas</span>
+      <h1>MCP Assistant — De Inicio a Nivel Avanzado en IA</h1>
+      <p class="meta" style="margin-bottom: 8px; color: #cfd8e6;">Guía escalar de selección, configuración e integración de <strong>OpenCode</strong>, <strong>GitHub Copilot</strong> y <strong>Antigravity</strong> con servidores MCP — diseñada para acompañar desde usuarios iniciales hasta desarrolladores avanzados.</p>
+      <p style="margin: 12px 0 14px; padding: 12px 18px; border-left: 3px solid var(--accent-2); background: rgba(52, 211, 153, 0.08); border-radius: 0 10px 10px 0; color: #e6ecf5; font-size: 15.5px; line-height: 1.5;">
+        “Esta herramienta soluciona el problema del gasto desmedido en suscripciones, ofreciendo un retorno claro y convirtiéndose en un producto altamente comercializable.”
+      </p>
+      <p class="meta"><strong>Versión:</strong> 1.0 (Fase de Proyección) · <strong>Fecha:</strong> Diciembre 2026 · <strong>Ubicación:</strong> <code>F:\mcp-assistant</code> · <strong>Plataformas:</strong> Windows, macOS, Linux</p>
+    </div>
+
+    <section class="card highlight">
+      <h2>Propósito, Metas y Objetivos</h2>
+      <ul>
+        <li><strong>Razón de ser:</strong> Eliminar la barrera técnica de instalar, mantener y sincronizar manualmente asistentes de desarrollo con IA (<strong>OpenCode</strong>, <strong>GitHub Copilot</strong> y <strong>Antigravity</strong>) y sus servidores <strong>MCP</strong>, permitiendo que cualquier desarrollador, equipo o agencia trabaje con un entorno unificado en minutos y sin errores de configuración.</li>
+        <li><strong>Meta principal:</strong> Construir y comercializar el asistente de escritorio multiplataforma de referencia para la instalación guiada, traducción de esquemas MCP y diagnóstico automático entre las tres plataformas.</li>
+        <li><strong>Objetivos clave:</strong>
+          <ol>
+            <li>Reducir el tiempo de puesta en marcha de un entorno MCP completo de horas a menos de 5 minutos.</li>
+            <li>Garantizar seguridad e integridad mediante descargas oficiales, respaldos automáticos y almacenamiento cifrado de credenciales.</li>
+            <li>Estandarizar perfiles reutilizables para equipos y agencias con un modelo comercial sostenible (Community, Pro y Teams).</li>
+            <li>Operar de forma resiliente y legalmente protegida desde Venezuela hacia el mercado global.</li>
+          </ol>
+        </li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>1. Resumen Ejecutivo</h2>
+      <div class="grid-3">
+        <div class="subcard">
+          <h3>El Problema</h3>
+          <p>Instalar prerequisitos manualmente, lidiar con rutas y esquemas JSON/JSONC distintos entre herramientas, y no tener respaldo ni diagnóstico cuando falla un token o servidor.</p>
+        </div>
+        <div class="subcard accent">
+          <h3>La Solución</h3>
+          <p>Una app de escritorio multiplataforma que automatiza detección, descarga, configuración unificada y diagnóstico de OpenCode, GitHub Copilot y Antigravity.</p>
+        </div>
+        <div class="subcard">
+          <h3>Propuesta de Valor</h3>
+          <p>Pasa de horas de configuración manual a un flujo guiado de pocos clics con perfiles estandarizables para equipos y agencias.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>2. Estudio de Antecedentes y Mercado</h2>
+      <table>
+        <thead>
+          <tr><th>Producto / Proyecto</th><th>Enfoque Principal</th><th>Plataformas</th><th>Brecha frente a MCP Assistant</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>McpMux</strong></td><td>Gateway y gestor open-source con credenciales cifradas</td><td>Win / Mac / Linux</td><td>Orientado a Cursor/Claude/VS Code; no instala herramientas base ni Antigravity</td></tr>
+          <tr><td><strong>MCP Manager</strong></td><td>Escanea y sincroniza JSON de MCP entre IDEs</td><td>Win / Multi</td><td>Solo sincroniza configs; no descarga binarios ni adapta <code>opencode.jsonc</code> vs <code>serverUrl</code></td></tr>
+          <tr><td><strong>MCP Playground</strong></td><td>Inspector JSON-RPC para <code>stdio</code>/HTTP</td><td>Win / Multi</td><td>Herramienta de depuración técnica, no onboarding guiado</td></tr>
+          <tr><td><strong>vinkius-labs/mcp-desktop</strong></td><td>Catálogo Tauri + Vue para instalar MCPs</td><td>Multi</td><td>No gestiona perfiles unificados para OpenCode + Copilot + Antigravity</td></tr>
+          <tr><td><strong>OpenCode-Config-Manager / Bridges</strong></td><td>Utilidades comunitarias puntuales</td><td>CLI / scripts</td><td>Sin instalador comercial, sin interfaz guiada ni diagnóstico visual</td></tr>
+        </tbody>
+      </table>
+      <p style="margin-top: 14px; color: var(--accent-2); font-weight: 600;">Ventaja diferencial: único asistente que descarga/actualiza las tres herramientas, traduce automáticamente los esquemas MCP y valida que todo funcione.</p>
+      <h3>Segmentación de Mercado y Nichos Objetivo</h3>
+      <table>
+        <thead>
+          <tr><th>Segmento</th><th>Perfil típico</th><th>Necesidad principal</th><th>Plan objetivo</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>1. Iniciales / Exploradores</strong></td><td>Estudiantes, emprendedores y usuarios nuevos en IA</td><td>Guía paso a paso sin editar JSON ni usar terminal</td><td>Community (Gratis)</td></tr>
+          <tr><td><strong>2. Freelancers y Creadores</strong></td><td>Profesionales de web, video, automatización y marketing</td><td>Configuración rápida y aprovechar modelos gratuitos/<em>freemium</em></td><td>Community → Pro</td></tr>
+          <tr><td><strong>3. Desarrolladores Avanzados</strong></td><td>Programadores y <em>power users</em> multi-herramienta</td><td>Sincronización en 1 clic, backups, benchmarks y control total</td><td>Pro ($10/mes o $100/año)</td></tr>
+          <tr><td><strong>4. Agencias y Equipos B2B</strong></td><td>Consultoras, estudios y equipos de ingeniería</td><td>Perfiles compartibles y onboarding estandarizado</td><td>Teams / A medida</td></tr>
+        </tbody>
+      </table>
+      <p style="margin-top: 10px;" class="meta"><strong>Estrategia de alcance:</strong> lo suficientemente <em>amplio</em> para captar adopción desde el nivel inicial (guía escalar), pero con <em>enfoque comercial</em> en freelancers, desarrolladores y agencias donde existe mayor disposición de pago.</p>
+      <h3>Indicadores Clave del Mercado Actual (2025–2026)</h3>
+      <table>
+        <thead>
+          <tr><th>Métrica de mercado</th><th>Dato verificado</th><th>Relevancia para MCP Assistant</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Mercado de herramientas de código con IA</strong></td><td>~$9.5B en 2026 (CAGR 17%–23%)</td><td>Mercado en expansión acelerada con alta disposición de pago</td></tr>
+          <tr><td><strong>Usuarios de GitHub Copilot</strong></td><td>50M+ usuarios totales (med. 2026)</td><td>Base masiva directa compatible con nuestro asistente</td></tr>
+          <tr><td><strong>Adopción en desarrolladores</strong></td><td>84% usan o planean usar IA (encuestas del ecosistema)</td><td>Adopción transversal desde iniciales hasta avanzados</td></tr>
+          <tr><td><strong>Descargas mensuales de SDKs MCP</strong></td><td>97M (dic. 2025) → ~500M/mes (med. 2026)</td><td>Explosión del estándar MCP como conector universal</td></tr>
+          <tr><td><strong>Servidores MCP públicos</strong></td><td>11,000 – 23,000+ catalogados en 2026</td><td>Mayor volumen = mayor necesidad de gestión y diagnóstico</td></tr>
+        </tbody>
+      </table>
+      <p style="margin-top: 8px;" class="meta"><em>Fuentes referenciales: reportes de mercado (GM Insights / Research and Markets), divulgaciones de Microsoft/GitHub, encuestas de ecosistema (Stack Overflow / JetBrains) y métricas de registro MCP / Linux Foundation AAIF.</em></p>
+    </section>
+
+    <section class="card">
+      <h2>3. Arquitectura Técnica y Stack Recomendado</h2>
+      <div class="grid-2">
+        <div class="subcard">
+          <h3>Tauri 2 + React + TypeScript + Rust</h3>
+          <ul>
+            <li>Instaladores livianos (~5–15 MB frente a 100+ MB en Electron).</li>
+            <li>Empaquetado nativo: <code>.msi</code>/<code>.exe</code>, <code>.dmg</code>, <code>.AppImage</code>/<code>.deb</code>.</li>
+            <li>Plugins clave: <code>shell</code>, <code>fs</code>, <code>os</code> y <code>updater</code>.</li>
+          </ul>
+        </div>
+        <div class="subcard">
+          <h3>Gestión de espacio en desarrollo</h3>
+          <ul>
+            <li>Disco <code>C:</code> limitado (~15 GB libres).</li>
+            <li>Proyecto y documentación en <code>F:\mcp-assistant</code> (~289 GB libres).</li>
+            <li>Cachés pesadas (<code>CARGO_HOME</code>, <code>RUSTUP_HOME</code>, <code>npm</code>) redirigidas a <code>F:\</code>.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>4. Flujo de Datos y Pipeline de Ejecución</h2>
+      <div class="flow">
+        <div class="step"><strong>1. Escáner SO</strong>Node, uv, Git, CLIs</div>
+        <span class="arrow">→</span>
+        <div class="step"><strong>2. Instalador</strong>Fuentes oficiales</div>
+        <span class="arrow">→</span>
+        <div class="step"><strong>3. Registro</strong>Catálogo + Keychain</div>
+        <span class="arrow">→</span>
+        <div class="step"><strong>4. Traductor</strong>Esquemas MCP</div>
+        <span class="arrow">→</span>
+        <div class="step"><strong>5. Backup</strong>Merge seguro</div>
+        <span class="arrow">→</span>
+        <div class="step"><strong>6. Doctor</strong>Test y reparar</div>
+      </div>
+      <ol>
+        <li>Detecta SO, arquitectura y versiones instaladas de las 3 herramientas.</li>
+        <li>Ejecuta instaladores oficiales con verificación de integridad y logs en tiempo real.</li>
+        <li>Guarda tokens/API keys cifrados en el llavero del sistema operativo.</li>
+        <li>Traduce cada servidor MCP al formato de OpenCode, Copilot y Antigravity.</li>
+        <li>Crea backup fechado y hace merge sin sobrescribir claves existentes.</li>
+        <li>Comprueba conectividad y ofrece reparación o rollback en un clic.</li>
+      </ol>
+    </section>
+
+    <section class="card">
+      <h2>5. Diseño Conceptual de la Interfaz (4 Pantallas + Monitor de Rendimiento)</h2>
+      <div class="grid-2">
+        <div class="subcard"><h3>1. Inicio / Diagnóstico</h3><p>Tarjetas de estado (Entorno base, OpenCode, Copilot, Antigravity) con botón principal <strong>"Preparar todo"</strong>.</p></div>
+        <div class="subcard"><h3>2. Asistente de Instalación</h3><p>Progreso paso a paso por herramienta, consola colapsable de logs y opción de omitir lo ya instalado.</p></div>
+        <div class="subcard"><h3>3. Centro de Servidores MCP</h3><p>Catálogo con toggles, matriz de sincronización por herramienta y formulario seguro de credenciales.</p></div>
+        <div class="subcard"><h3>4. Doctor, Respaldos y Rendimiento</h3><p>Semáforo de salud, diagnóstico de errores, backups y <strong>Monitor de Rendimiento por modelo y plataforma</strong>.</p></div>
+      </div>
+      <h3>Monitor de Rendimiento y Catálogo de Modelos (Gratis vs. Pago)</h3>
+      <p>Cada plataforma maneja modelos con distintos niveles de acceso y cuota. El monitor clasifica cada modelo como <strong>Gratuito</strong>, <strong>Cuota gratuita potente (Freemium)</strong> o <strong>Pago</strong> (por ejemplo, <em>DeepSeek</em> en su cuota gratuita vs. modelos de pago por API o incluidos en suscripción) y mide tres niveles:</p>
+      <ul>
+        <li><strong>Rendimiento MCP (local y exacto):</strong> latencia de arranque/respuesta, tasa de fallos y consumo CPU/RAM por proceso.</li>
+        <li><strong>Benchmark de modelos:</strong> tiempo de primera respuesta, tokens/segundo, éxito en llamadas MCP y <strong>rendimiento por dólar</strong>.</li>
+        <li><strong>Uso combinado entre plataformas:</strong> recomienda qué combinación de <em>plataforma + modelo (gratis o pago)</em> conviene según la tarea.</li>
+      </ul>
+      <p style="margin-top: 12px;" class="meta"><strong>Experiencia de usuario (sin pop-ups intrusivos):</strong> los consejos se presentan como <em>tarjetas de recomendación</em> en el Panel Doctor &amp; Monitor, <em>badges</em> discretos en el Centro MCP y notificaciones <em>toast</em> solo en eventos clave (fin de benchmark o fallo), siempre con acción en 1 clic o silenciables.</p>
+      <p style="margin-top: 10px;" class="meta"><strong>Ventaja adicional — Control Remoto Móvil ↔ Escritorio:</strong> puente seguro (protegido por 2FA) que permite supervisar el estado de las instalaciones, recibir alertas y enviar instrucciones por voz o texto desde el teléfono hacia el equipo de escritorio.</p>
+    </section>
+
+    <section class="card">
+      <h2>6. Modelo de Negocio y Comercialización</h2>
+      <div class="grid-3">
+        <div class="subcard">
+          <h3>Community · Gratis</h3>
+          <p>Detección del entorno, instalación base y 1 perfil de servidores MCP.</p>
+        </div>
+        <div class="subcard accent">
+          <h3>Pro · $10/mes o $100/año</h3>
+          <p>Perfiles ilimitados, sincronización en 1 clic, rollback y packs MCP por rol.</p>
+        </div>
+        <div class="subcard">
+          <h3>Teams / Agencias · A medida</h3>
+          <p>Cobro por usuario o tarifa fija de onboarding. Perfiles compartibles e instaladores preconfigurados.</p>
+        </div>
+      </div>
+      <p style="margin-top: 14px;" class="meta"><strong>Distribución comercial:</strong> firma de código (Windows OV/EV y Apple Developer ID), <em>Merchant of Record</em> (Lemon Squeezy / Paddle / Polar.sh) y auto-actualizaciones vía <code>tauri-plugin-updater</code>.</p>
+      <h3>Canales de Comercialización</h3>
+      <div class="grid-2">
+        <div class="subcard">
+          <ul>
+            <li><strong>Sitio web propio (Landing Page):</strong> descarga directa del instalador, checkout de licencias Pro/Teams y captura de leads.</li>
+            <li><strong>GitHub Releases &amp; Open-Core:</strong> versión Community visible para generar confianza, estrellas y adopción orgánica entre desarrolladores.</li>
+            <li><strong>Marketplaces de escritorio:</strong> Microsoft Store (Windows), Homebrew (macOS) y Snap/Flathub (Linux).</li>
+          </ul>
+        </div>
+        <div class="subcard">
+          <ul>
+            <li><strong>Comunidades y contenido:</strong> YouTube, Reddit (r/MCP, r/OpenCode), Discord, LinkedIn y X con tutoriales de configuración en 3 minutos.</li>
+            <li><strong>Venta directa B2B / Agencias:</strong> paquetes de onboarding para equipos y consultoras que estandarizan su entorno de IA.</li>
+            <li><strong>Afiliados y creadores tech:</strong> comisión por licencia vendida a educadores, streamers y comunidades de programación.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>7. Aspectos Legales, Propiedad Intelectual y Operación desde Venezuela</h2>
+      <h3>Registro de Marca y Derechos de Autor</h3>
+      <ul>
+        <li>Búsqueda de anterioridad y registro en <strong>Clases 9 y 42 de Niza</strong> (<strong>SAPI</strong> en Venezuela; <strong>USPTO/EUIPO</strong> para mercado global).</li>
+        <li>No usar marcas de terceros en el nombre comercial; incluir aviso de no afiliación.</li>
+        <li>Copyright del código, acuerdos <em>IP Assignment</em> para colaboradores y auditoría de licencias open-source (MIT/Apache vs. GPL).</li>
+        <li>Protección prioritaria por <strong>copyright + secreto comercial</strong>; evaluar patente provisional solo para mecanismos técnicos novedosos.</li>
+      </ul>
+      <h3>Operación Resiliente desde Venezuela</h3>
+      <ul>
+        <li><strong>Pagos y pasarelas:</strong> prever restricciones de Stripe/Paddle/Lemon Squeezy para cuentas directas en Venezuela; operar vía <strong>entidad legal en el exterior</strong> (LLC con <em>KYC/KYB</em> en regla) o complementar con <em>stablecoins</em> (USDT/USDC) y licencias B2B.</li>
+        <li><strong>Firma de código y cuentas de desarrollador:</strong> gestionar Apple Developer Program y certificados Windows OV/EV a través de la entidad legal o representante autorizado.</li>
+        <li><strong>Resiliencia técnica:</strong> builds cruzados en <strong>GitHub Actions</strong> y distribución en <strong>GitHub Releases / CDNs globales</strong>.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>8. Hoja de Ruta (Roadmap)</h2>
+      <ul>
+        <li><strong>Fase 0 — Proyección y Validación (Actual):</strong> estudio de mercado, documento ejecutivo, guía técnica y presentación.</li>
+        <li><strong>Fase 1 — MVP Interno (Windows):</strong> scaffold Tauri 2 + React + Rust en <code>F:\mcp-assistant</code>, escáner y traductor para OpenCode y Antigravity.</li>
+        <li><strong>Fase 2 — Sincronización y Doctor:</strong> integración con Copilot/VS Code, backups automáticos, llavero del SO y pruebas de salud.</li>
+        <li><strong>Fase 3 — Multiplataforma (macOS y Linux):</strong> builds <code>.dmg</code>, <code>.AppImage</code> y <code>.deb</code>, firma de código y auto-updater.</li>
+        <li><strong>Fase 4 — Lanzamiento Comercial:</strong> licenciamiento, planes Pro/Teams, packs MCP curados y landing page.</li>
+      </ul>
+    </section>
+
+    <section class="card highlight">
+      <h2>9. Inversión Inicial y Proyección de Retorno (Escenario Lean)</h2>
+      <p>El proyecto puede arrancarse con <strong>$0 de capital</strong> durante la fase de MVP técnico usando herramientas gratuitas (GitHub Actions, GitHub Releases y desarrollo local). Cuando se incorpore un inversionista ángel para formalizar y acelerar el lanzamiento comercial, el monto estimado de arranque es de <strong>$3,000 a $5,000 USD</strong>.</p>
+      <table>
+        <thead>
+          <tr><th>Rubro de inversión inicial</th><th>Estimado (USD)</th><th>Propósito</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Entidad legal exterior (ej. LLC)</strong></td><td>$500 – $900</td><td>Facturación global, cuenta bancaria y <em>Merchant of Record</em></td></tr>
+          <tr><td><strong>Firma de código y cuentas dev</strong></td><td>$400 – $600</td><td>Apple Developer ($99/año) + Windows Code Signing OV</td></tr>
+          <tr><td><strong>Marca, dominio y landing page</strong></td><td>$200 – $400</td><td>Dominio, hosting ligero y trámite inicial de marca</td></tr>
+          <tr><td><strong>Marketing inicial y creadores</strong></td><td>$500 – $1,000</td><td>Pruebas de adquisición, demos y afiliados</td></tr>
+          <tr><td><strong>Desarrollo MVP e imprevistos</strong></td><td>$1,200 – $2,200</td><td>Aceleración de sprint, soporte y colchón operativo</td></tr>
+        </tbody>
+      </table>
+      <div class="grid-3" style="margin-top: 16px;">
+        <div class="subcard">
+          <h3>Punto de equilibrio</h3>
+          <p><strong>40–50 usuarios Pro</strong> (~$400–$500/mes) cubren los costos operativos fijos gracias al bajo gasto en infraestructura.</p>
+        </div>
+        <div class="subcard">
+          <h3>Escenario conservador (Año 1)</h3>
+          <p>100 usuarios Pro (~$1,000/mes) + licencias Teams puntuales ≈ <strong>$12,000–$16,000</strong> brutos/año.</p>
+        </div>
+        <div class="subcard accent">
+          <h3>Escenario base (Mes 12–18)</h3>
+          <p>250–300 usuarios Pro (~$2,500–$3,000 MRR) ≈ <strong>$30,000–$36,000 ARR</strong>; recuperación estimada en <strong>12–18 meses</strong>.</p>
+        </div>
+      </div>
+      <p style="margin-top: 10px;" class="meta"><em>Nota: proyecciones financieras estimadas bajo un modelo lean (no constituyen garantía de retorno). El acuerdo con el inversionista puede estructurarse vía participación (ej. 15%–25%) o reparto temporal de ingresos (revenue share).</em></p>
+      <h3>Comparativa: Escenario Lean vs. Escenario Tradicional</h3>
+      <table>
+        <thead>
+          <tr><th>Aspecto</th><th>Escenario Lean (Propuesto)</th><th>Escenario Tradicional</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Capital inicial</strong></td><td>$3,000 – $5,000 USD (en 4 tramos)</td><td>$30,000 – $50,000+ USD (de golpe)</td></tr>
+          <tr><td><strong>Infraestructura</strong></td><td>GitHub Actions, Releases y Tauri 2 (mínimo costo fijo)</td><td>Servidores propios y equipo grande desde el día 1</td></tr>
+          <tr><td><strong>Punto de equilibrio</strong></td><td>40–50 usuarios Pro (~$400–$500/mes)</td><td>Centenares de usuarios para cubrir gastos fijos</td></tr>
+          <tr><td><strong>Riesgo del inversionista</strong></td><td>Bajo (desembolso condicionado a hitos verificables)</td><td>Alto (fuerte inversión antes de validar demanda)</td></tr>
+        </tbody>
+      </table>
+      <h3>Capa de Seguridad Reforzada (Autenticación 2FA)</h3>
+      <p>Como la aplicación interactúa con proyectos y credenciales locales, se contempla <strong>verificación en dos pasos (2FA)</strong> al activar la licencia o desbloquear tokens cifrados: validación por correo o código temporal (TOTP/app autenticadora) vinculada al servicio de licencias antes de permitir el acceso a los servidores MCP.</p>
+      <h3>Cronograma de Ejecución y Desembolso por Hitos (Tramos)</h3>
+      <p>Para reducir el riesgo del inversionista y reconocer el trabajo del <strong>fundador/generador de la idea</strong> y del <strong>equipo de desarrollo</strong>, el capital se libera por tramos conforme se cumplen metas verificables:</p>
+      <table>
+        <thead>
+          <tr><th>Hito / Tramo</th><th>Plazo</th><th>Entregable verificable</th><th>Asignación sugerida</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Tramo 1 · MVP Windows</strong></td><td>Mes 1 – 2</td><td>Escáner SO, traductor OpenCode + Antigravity y prototipo funcional</td><td>$1,000 – $1,500 (estipendio fundador + dev inicial)</td></tr>
+          <tr><td><strong>Tramo 2 · Beta Completa</strong></td><td>Mes 3 – 4</td><td>Copilot/VS Code, backups automáticos, Panel Doctor y Monitor de Rendimiento</td><td>$1,000 – $1,500 (desarrollo + pruebas beta)</td></tr>
+          <tr><td><strong>Tramo 3 · Legal y Firma</strong></td><td>Mes 5 – 6</td><td>Entidad legal exterior, Apple Developer, Windows Code Signing y builds macOS/Linux</td><td>$700 – $1,200 (formalización y firma digital)</td></tr>
+          <tr><td><strong>Tramo 4 · Lanzamiento Comercial</strong></td><td>Mes 7 – 9</td><td>Landing page, pasarela de licencias, primeros 40–50 usuarios Pro</td><td>$500 – $1,000 (marketing inicial y afiliados)</td></tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+</body>
+</html>

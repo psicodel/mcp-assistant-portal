@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MCP Assistant — Presentación Ejecutiva y Técnica</title>
+  <link rel="icon" type="image/svg+xml" href="logo.svg" />
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --card: #121826;
+      --border: #232d42;
+      --text: #e6ecf5;
+      --muted: #93a1b8;
+      --accent: #38bdf8;
+      --accent-2: #34d399;
+      --warn: #f59e0b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at top right, #132038 0%, var(--bg) 55%);
+      color: var(--text);
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 10px 48px;
+      background: rgba(11, 15, 23, 0.96);
+      border-bottom: 1px solid var(--border);
+    }
+    .topic-menu {
+      position: relative;
+      z-index: 40;
+    }
+    .topic-trigger {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.14), rgba(52, 211, 153, 0.10));
+      color: var(--text);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      border-radius: 10px;
+      padding: 8px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.15s ease;
+    }
+    .topic-trigger:hover {
+      border-color: var(--accent);
+      box-shadow: 0 0 18px rgba(56, 189, 248, 0.22);
+      color: var(--text);
+    }
+    .topic-trigger .chevron {
+      color: var(--accent);
+      transition: transform 0.25s ease;
+      font-size: 12px;
+    }
+    .topic-menu.open .topic-trigger .chevron {
+      transform: rotate(180deg);
+    }
+    .topic-dropdown {
+      position: absolute;
+      right: 0;
+      top: calc(100% + 10px);
+      width: 320px;
+      max-height: 70vh;
+      overflow-y: auto;
+      background: rgba(14, 20, 32, 0.96);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 14px;
+      padding: 8px;
+      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.65);
+      opacity: 0;
+      transform: translateY(-8px) scale(0.97);
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .topic-menu.open .topic-dropdown {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+    }
+    .topic-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: 9px;
+      padding: 9px 10px;
+      color: #cfd8e6;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+    }
+    .topic-item:hover {
+      background: rgba(56, 189, 248, 0.12);
+      border-color: rgba(56, 189, 248, 0.3);
+      color: var(--text);
+    }
+    .topic-item.active {
+      background: rgba(52, 211, 153, 0.14);
+      border-color: rgba(52, 211, 153, 0.45);
+      color: var(--accent-2);
+    }
+    .topic-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      background: #172033;
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .topic-item.active .topic-num {
+      background: var(--accent-2);
+      color: #0b0f17;
+    }
+    .progress {
+      height: 4px;
+      background: #1b2436;
+      width: 100%;
+    }
+    .progress-bar {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      width: 10%;
+      transition: width 0.25s ease;
+    }
+    main {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 32px 48px;
+      perspective: 1200px;
+      overflow: hidden;
+    }
+    @keyframes slideInNext {
+      0% { opacity: 0; transform: translateX(48px) scale(0.985); }
+      100% { opacity: 1; transform: translateX(0) scale(1); }
+    }
+    @keyframes slideInPrev {
+      0% { opacity: 0; transform: translateX(-48px) scale(0.985); }
+      100% { opacity: 1; transform: translateX(0) scale(1); }
+    }
+    .slide {
+      display: none;
+      width: 100%;
+      max-width: 1120px;
+      min-height: 540px;
+      background: rgba(18, 24, 38, 0.9);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 44px 52px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      flex-direction: column;
+      justify-content: center;
+      gap: 24px;
+      will-change: transform, opacity;
+    }
+    .slide.active { display: flex; }
+    .slide.enter-next { animation: slideInNext 0.36s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    .slide.enter-prev { animation: slideInPrev 0.36s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    .tag {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      padding: 5px 12px;
+      border-radius: 999px;
+      width: fit-content;
+    }
+    h1 { font-size: 48px; line-height: 1.1; letter-spacing: -0.02em; }
+    h2 { font-size: 32px; line-height: 1.2; letter-spacing: -0.01em; }
+    h3 { font-size: 18px; color: var(--accent); margin-bottom: 6px; }
+    p.lead { font-size: 20px; color: var(--muted); max-width: 780px; line-height: 1.5; }
+    p, li { font-size: 16px; line-height: 1.55; color: #cfd8e6; }
+    ul { padding-left: 20px; display: flex; flex-direction: column; gap: 10px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .card {
+      background: #0e1420;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease, background 0.22s ease;
+    }
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(56, 189, 248, 0.55);
+      background: #111a2b;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(56, 189, 248, 0.12);
+    }
+    .card.highlight { border-color: rgba(52, 211, 153, 0.45); }
+    .card.highlight:hover {
+      border-color: rgba(52, 211, 153, 0.8);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(52, 211, 153, 0.18);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+    th, td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    th { color: var(--accent); font-weight: 600; background: #0e1420; }
+    .flow {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: nowrap;
+    }
+    .step {
+      flex: 1;
+      background: #0e1420;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 10px;
+      text-align: center;
+      font-size: 13px;
+      transition: transform 0.22s ease, border-color 0.22s ease, background 0.22s ease;
+    }
+    .step:hover {
+      transform: translateY(-3px);
+      border-color: rgba(52, 211, 153, 0.55);
+      background: #111a2b;
+    }
+    .step strong { display: block; color: var(--accent-2); margin-bottom: 4px; font-size: 14px; }
+    .arrow { color: var(--muted); font-size: 20px; }
+    code {
+      background: #0b1120;
+      color: var(--accent-2);
+      padding: 2px 6px;
+      border-radius: 5px;
+      font-size: 13px;
+    }
+    footer {
+      position: relative;
+      z-index: 20;
+      min-height: 64px;
+      padding: 12px 220px 12px 48px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      background: rgba(11, 15, 23, 0.96);
+    }
+    .controls { display: flex; gap: 10px; align-items: center; flex-shrink: 0; }
+    button {
+      background: #172033;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 16px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 500;
+      transition: border-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+    }
+    button:hover { border-color: var(--accent); color: var(--accent); }
+    button:active { transform: translateY(1px); }
+    button:disabled { opacity: 0.35; cursor: not-allowed; }
+    .home-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(56, 189, 248, 0.12);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-size: 14px;
+      font-weight: 500;
+      text-decoration: none;
+      transition: background 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+    }
+    .home-btn:hover {
+      background: rgba(56, 189, 248, 0.22);
+      border-color: var(--accent);
+    }
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 14px;
+    }
+    .brand-link img { width: 28px; height: 28px; display: block; }
+    .slide-logo { width: 64px; height: 64px; margin-bottom: 4px; }
+    .meta { font-size: 13px; color: var(--muted); }
+    @media (max-width: 900px) {
+      main { padding: 16px; }
+      .slide { padding: 24px; min-height: auto; }
+      h1 { font-size: 32px; }
+      h2 { font-size: 24px; }
+      .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+      .flow { flex-direction: column; }
+      .topbar { padding: 10px 16px; }
+      .topic-dropdown { width: min(290px, calc(100vw - 32px)); }
+      .topic-trigger { padding: 7px 10px; font-size: 12px; }
+      footer {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 12px 16px 68px 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a href="index.html" class="brand-link" title="Volver al portal principal">
+      <img src="logo.svg" alt="MCP Assistant" />
+      <span>MCP Assistant</span>
+    </a>
+    <div class="topic-menu" id="topicMenu">
+      <button type="button" class="topic-trigger" id="topicTrigger" aria-haspopup="true" aria-expanded="false">
+        <span id="topicLabel">1. Reunión Ejecutiva & Técnica</span>
+        <span class="chevron">▼</span>
+      </button>
+      <div class="topic-dropdown" id="topicDropdown" role="menu"></div>
+    </div>
+  </header>
+  <div class="progress"><div class="progress-bar" id="progressBar"></div></div>
+
+  <main>
+    <!-- Slide 1 -->
+    <section class="slide active">
+      <img src="logo.svg" alt="Logo MCP Assistant" class="slide-logo" />
+      <span class="tag">Reunión Ejecutiva & Técnica</span>
+      <h1>MCP Assistant</h1>
+      <p class="lead">Guía escalar de <strong>inicio a nivel avanzado en IA</strong>: asistente de escritorio multiplataforma (Windows, macOS y Linux) que automatiza la descarga, configuración e integración de <strong>OpenCode</strong>, <strong>GitHub Copilot</strong> y <strong>Antigravity</strong> con sus servidores <strong>MCP</strong>.</p>
+      <p style="max-width: 820px; padding: 12px 18px; border-left: 3px solid var(--accent-2); background: rgba(52, 211, 153, 0.09); border-radius: 0 10px 10px 0; color: #e6ecf5; font-size: 16px; line-height: 1.45;">
+        “Esta herramienta soluciona el problema del gasto desmedido en suscripciones, ofreciendo un retorno claro y convirtiéndose en un producto altamente comercializable.”
+      </p>
+      <div class="grid-3">
+        <div class="card"><h3>Inversionistas</h3><p>Mercado, diferenciador, modelo de negocio y protección legal.</p></div>
+        <div class="card"><h3>Desarrollo</h3><p>Stack Tauri 2 + Rust, flujo de datos, esquemas MCP y roadmap.</p></div>
+        <div class="card"><h3>Operación</h3><p>Estrategia global resiliente operando desde Venezuela.</p></div>
+      </div>
+    </section>
+
+    <!-- Slide 2 -->
+    <section class="slide">
+      <span class="tag">Propósito, Metas y Objetivos</span>
+      <h2>Una visión compartida desde el día uno</h2>
+      <div class="card highlight">
+        <h3>Razón de ser</h3>
+        <p>Eliminar la barrera técnica de instalar, mantener y sincronizar manualmente asistentes de IA y servidores MCP, permitiendo trabajar con un entorno unificado en minutos y sin errores.</p>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Meta principal</h3>
+          <p>Construir y comercializar el asistente de escritorio multiplataforma de referencia para OpenCode, GitHub Copilot y Antigravity.</p>
+        </div>
+        <div class="card">
+          <h3>Objetivos clave</h3>
+          <ul>
+            <li>Puesta en marcha en menos de 5 minutos.</li>
+            <li>Descargas oficiales, backups y credenciales cifradas.</li>
+            <li>Perfiles reutilizables con modelo Community / Pro / Teams.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 3 -->
+    <section class="slide">
+      <span class="tag">El Problema</span>
+      <h2>Por qué hoy cuesta tanto adoptar MCP</h2>
+      <div class="grid-3">
+        <div class="card">
+          <h3>1. Instalación fragmentada</h3>
+          <p>Cada usuario debe instalar manualmente Node.js, uv/Python, Git, CLIs y aplicaciones de escritorio.</p>
+        </div>
+        <div class="card">
+          <h3>2. Esquemas incompatibles</h3>
+          <p>OpenCode, Copilot y Antigravity usan rutas y formatos JSON/JSONC distintos para los mismos servidores.</p>
+        </div>
+        <div class="card">
+          <h3>3. Sin red de seguridad</h3>
+          <p>Un error de sintaxis o token rompe la configuración sin respaldos automáticos ni diagnóstico claro.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 4 -->
+    <section class="slide">
+      <span class="tag">La Solución</span>
+      <h2>4 pilares en un solo instalador</h2>
+      <div class="grid-2">
+        <div class="card"><h3>Escáner del entorno</h3><p>Detecta SO, arquitectura, Node, uv, Git y versiones instaladas de las 3 herramientas.</p></div>
+        <div class="card"><h3>Instalador guiado</h3><p>Descarga o actualiza desde fuentes oficiales con consola de logs en tiempo real.</p></div>
+        <div class="card"><h3>Traductor de esquemas</h3><p>Adapta un único registro MCP al formato exacto de cada cliente con merge no destructivo.</p></div>
+        <div class="card"><h3>Panel Doctor</h3><p>Prueba conexiones, explica fallos en lenguaje claro y permite reparar o restaurar backups.</p></div>
+      </div>
+      <div class="card highlight">
+        <h3>Ventaja extra: Control Remoto Móvil ↔ Escritorio</h3>
+        <p>Puente cifrado (con 2FA) para supervisar instalaciones, recibir alertas y enviar instrucciones por voz o texto desde el teléfono hacia la laptop.</p>
+      </div>
+    </section>
+
+    <!-- Slide 5 -->
+    <section class="slide">
+      <span class="tag">Estudio de Mercado</span>
+      <h2>Brecha competitiva clara</h2>
+      <table>
+        <thead>
+          <tr><th>Herramienta</th><th>Enfoque</th><th>Plataformas</th><th>Brecha frente a MCP Assistant</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>McpMux</td><td>Gateway / gestor MCP</td><td>Win / Mac / Linux</td><td>Enfocado en Cursor/Claude; no instala herramientas ni Antigravity</td></tr>
+          <tr><td>MCP Manager</td><td>Sync de JSON entre IDEs</td><td>Win / Multi</td><td>No descarga binarios ni adapta <code>opencode.jsonc</code> vs <code>serverUrl</code></td></tr>
+          <tr><td>MCP Playground</td><td>Tester JSON-RPC</td><td>Win / Multi</td><td>Orientado a depuración, no a onboarding guiado</td></tr>
+          <tr><td>mcp-desktop (OSS)</td><td>Catálogo Tauri + Vue</td><td>Multi</td><td>Sin perfiles unificados para OpenCode + Copilot + Antigravity</td></tr>
+        </tbody>
+      </table>
+      <p style="color: var(--accent-2); font-weight: 600;">Diferenciador: el único asistente que instala, traduce y diagnostica las tres plataformas en un solo flujo.</p>
+      <div class="grid-4">
+        <div class="card"><h3>$9.5B (2026)</h3><p>Mercado AI coding (CAGR 17%–23%)</p></div>
+        <div class="card"><h3>50M+</h3><p>Usuarios de GitHub Copilot</p></div>
+        <div class="card"><h3>~500M/mes</h3><p>Descargas SDK MCP (med. 2026)</p></div>
+        <div class="card highlight"><h3>11k – 23k+</h3><p>Servidores MCP públicos</p></div>
+      </div>
+      <div class="grid-4">
+        <div class="card"><h3>Iniciales</h3><p>Estudiantes y curiosos. Guía sin terminal.</p></div>
+        <div class="card"><h3>Freelancers</h3><p>Web, video y automatización. ROI rápido.</p></div>
+        <div class="card highlight"><h3>Avanzados</h3><p>Sync en 1 clic, benchmarks y control.</p></div>
+        <div class="card"><h3>Agencias / B2B</h3><p>Perfiles compartibles y onboarding.</p></div>
+      </div>
+    </section>
+
+    <!-- Slide 6 -->
+    <section class="slide">
+      <span class="tag">Arquitectura & Flujo de Datos</span>
+      <h2>Tauri 2 + React + TypeScript + Rust</h2>
+      <div class="flow">
+        <div class="step"><strong>1. Escáner</strong>SO, Node, uv, Git</div>
+        <span class="arrow">→</span>
+        <div class="step"><strong>2. Instalador</strong>Fuentes oficiales</div>
+        <span class="arrow">→</span>
+        <div class="step"><strong>3. Registro</strong>Catálogo + Keychain</div>
+        <span class="arrow">→</span>
+        <div class="step"><strong>4. Traductor</strong>Esquemas MCP</div>
+        <span class="arrow">→</span>
+        <div class="step"><strong>5. Backup</strong>Merge seguro</div>
+        <span class="arrow">→</span>
+        <div class="step"><strong>6. Doctor</strong>Test y reparar</div>
+      </div>
+      <div class="grid-2">
+        <div class="card"><h3>Por qué Tauri 2</h3><p>Binarios livianos (~5–15 MB vs 100+ MB en Electron), bajo consumo de RAM y empaquetado nativo (<code>.msi</code>, <code>.dmg</code>, <code>.AppImage</code>/<code>.deb</code>).</p></div>
+        <div class="card"><h3>Entorno optimizado</h3><p>Repositorio y cachés (<code>RUSTUP_HOME</code>, <code>CARGO_HOME</code>, <code>npm</code>) en disco <code>F:\</code> y builds cruzados en GitHub Actions.</p></div>
+      </div>
+    </section>
+
+    <!-- Slide 7 -->
+    <section class="slide">
+      <span class="tag">Esquemas & Interfaz</span>
+      <h2>Un registro neutral, 4 pantallas limpias</h2>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Mapeo técnico MCP</h3>
+          <ul>
+            <li><strong>OpenCode:</strong> clave <code>mcp</code> en <code>opencode.jsonc</code></li>
+            <li><strong>Antigravity:</strong> <code>mcpServers</code> + <code>serverUrl</code> en <code>mcp_config.json</code></li>
+            <li><strong>Copilot / VS Code:</strong> configuración de usuario o workspace</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>4 vistas de la app</h3>
+          <ul>
+            <li><strong>Inicio:</strong> estado del equipo + botón "Preparar todo".</li>
+            <li><strong>Wizard:</strong> progreso y logs en tiempo real.</li>
+            <li><strong>Centro MCP:</strong> toggles y credenciales cifradas.</li>
+            <li><strong>Doctor &amp; Monitor:</strong> salud, backups y rendimiento por modelo.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="card highlight">
+        <h3>Monitor de Rendimiento (Modelos Gratis vs. Pago)</h3>
+        <p>Clasifica cada modelo por plataforma (<strong>Gratuito</strong>, <strong>Freemium potente</strong> como <em>DeepSeek</em>, o <strong>Pago</strong>) y mide latencia MCP, tokens/segundo, éxito en herramientas y costo estimado. Muestra <strong>recomendaciones no intrusivas</strong> en tarjetas, <em>badges</em> discretos y <em>toasts</em> opcionales con acción en 1 clic.</p>
+      </div>
+    </section>
+
+    <!-- Slide 8 -->
+    <section class="slide">
+      <span class="tag">Modelo de Negocio</span>
+      <h2>Estrategia Freemium → Pro → Teams</h2>
+      <div class="grid-3">
+        <div class="card">
+          <h3>Community · Gratis</h3>
+          <p>Detección del entorno, instalación base y 1 perfil de servidores MCP. Motor de adopción orgánica.</p>
+        </div>
+        <div class="card highlight">
+          <h3>Pro · $10/mes o $100/año</h3>
+          <p>Perfiles ilimitados, sincronización en 1 clic, rollback y packs MCP por rol.</p>
+        </div>
+        <div class="card">
+          <h3>Teams / Agencias · A medida</h3>
+          <p>Cobro por usuario o tarifa fija de onboarding. Perfiles compartibles e instaladores preconfigurados.</p>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Canales de comercialización</h3>
+        <p><strong>Sitio web propio</strong> · <strong>GitHub Releases (Open-Core)</strong> · <strong>Microsoft Store / Homebrew / Flathub</strong> · <strong>Comunidades tech</strong> (YouTube, Reddit, Discord, LinkedIn) · <strong>Venta directa B2B</strong> · <strong>Programa de afiliados</strong>.</p>
+      </div>
+    </section>
+
+    <!-- Slide 9 -->
+    <section class="slide">
+      <span class="tag">Legal & Operación desde Venezuela</span>
+      <h2>Protección intelectual y viabilidad global</h2>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Propiedad intelectual y marca</h3>
+          <ul>
+            <li>Registro en <strong>SAPI</strong> (local) y <strong>USPTO/EUIPO</strong> (global), Clases 9 y 42.</li>
+            <li>No usar marcas de terceros en el nombre comercial; incluir aviso de no afiliación.</li>
+            <li>Copyright, <em>IP Assignment</em> y auditoría MIT/Apache vs GPL.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Operación desde Venezuela</h3>
+          <ul>
+            <li>Cobros vía entidad exterior (LLC con <em>KYC/KYB</em>) o alternativas como USDT/USDC y licencias B2B.</li>
+            <li>Firma digital (Windows OV/EV y Apple Developer ID) vía entidad legal.</li>
+            <li>Seguridad <strong>2FA</strong> (correo/TOTP) al activar la app y descifrar tokens locales.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 10 -->
+    <section class="slide">
+      <span class="tag">Hoja de Ruta</span>
+      <h2>Próximos pasos para avanzar</h2>
+      <div class="grid-4">
+        <div class="card highlight"><h3>Fase 0 (Actual)</h3><p>Proyección, antecedentes, docs y presentación.</p></div>
+        <div class="card"><h3>Fase 1</h3><p>MVP Windows: scanner + traductor OpenCode y Antigravity.</p></div>
+        <div class="card"><h3>Fase 2</h3><p>Copilot, backups, Keychain y panel Doctor.</p></div>
+        <div class="card"><h3>Fase 3–4</h3><p>macOS/Linux, firma digital, licencias y lanzamiento.</p></div>
+      </div>
+      <div class="card highlight">
+        <h3>Inversión inicial y desembolso por hitos (Escenario Lean)</h3>
+        <p><strong>Arranque comercial:</strong> $3,000 – $5,000 USD en <strong>4 tramos</strong> según avance (incluye estipendio para fundador y equipo de desarrollo). <strong>Equilibrio:</strong> 40–50 usuarios Pro. <strong>Retorno estimado:</strong> 12–18 meses ($12k–$36k brutos/año).</p>
+      </div>
+      <p class="lead">Documentos de respaldo en <code>F:\mcp-assistant\docs</code>: Documento Ejecutivo y Guía Técnica para Colaboradores.</p>
+    </section>
+  </main>
+
+  <footer>
+    <div style="display: flex; align-items: center; gap: 16px; flex-wrap: wrap;">
+      <a href="index.html" class="brand-link" title="Volver al portal principal">
+        <img src="logo.svg" alt="MCP Assistant" />
+        <span>MCP Assistant</span>
+      </a>
+      <div class="meta" id="slideCounter">Diapositiva 1 de 10 · Usa ← / → para navegar</div>
+    </div>
+    <div class="controls">
+      <a href="index.html" class="home-btn">⌂ Ir al inicio</a>
+      <button id="prevBtn">← Anterior</button>
+      <button id="nextBtn">Siguiente →</button>
+    </div>
+  </footer>
+
+  <script>
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    const counter = document.getElementById('slideCounter');
+    const bar = document.getElementById('progressBar');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const topicMenu = document.getElementById('topicMenu');
+    const topicTrigger = document.getElementById('topicTrigger');
+    const topicLabel = document.getElementById('topicLabel');
+    const topicDropdown = document.getElementById('topicDropdown');
+    let idx = 0;
+
+    const topicItems = slides.map((s, i) => {
+      const tag = s.querySelector('.tag');
+      const title = tag ? tag.textContent.trim() : `Diapositiva ${i + 1}`;
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'topic-item';
+      btn.setAttribute('role', 'menuitem');
+      btn.innerHTML = `<span class="topic-num">${i + 1}</span><span>${title}</span>`;
+      btn.addEventListener('click', () => {
+        if (i !== idx) {
+          const dir = i > idx ? 'next' : 'prev';
+          idx = i;
+          render(dir);
+        }
+        topicMenu.classList.remove('open');
+        topicTrigger.setAttribute('aria-expanded', 'false');
+      });
+      topicDropdown.appendChild(btn);
+      return { btn, title };
+    });
+
+    topicTrigger.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const open = topicMenu.classList.toggle('open');
+      topicTrigger.setAttribute('aria-expanded', String(open));
+    });
+    document.addEventListener('click', (e) => {
+      if (!topicMenu.contains(e.target)) {
+        topicMenu.classList.remove('open');
+        topicTrigger.setAttribute('aria-expanded', 'false');
+      }
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        topicMenu.classList.remove('open');
+        topicTrigger.setAttribute('aria-expanded', 'false');
+      }
+    });
+
+    function render(direction = 'none') {
+      slides.forEach((s, i) => {
+        s.classList.remove('active', 'enter-next', 'enter-prev');
+        if (i === idx) {
+          s.classList.add('active');
+          if (direction === 'next' || direction === 'prev') {
+            void s.offsetWidth;
+            s.classList.add(direction === 'next' ? 'enter-next' : 'enter-prev');
+          }
+        }
+      });
+      topicItems.forEach((item, i) => item.btn.classList.toggle('active', i === idx));
+      topicLabel.textContent = `${idx + 1}. ${topicItems[idx].title}`;
+      counter.textContent = `Diapositiva ${idx + 1} de ${slides.length} · Usa ← / → para navegar`;
+      bar.style.width = `${((idx + 1) / slides.length) * 100}%`;
+      prevBtn.disabled = idx === 0;
+      nextBtn.disabled = idx === slides.length - 1;
+    }
+
+    prevBtn.addEventListener('click', () => { if (idx > 0) { idx--; render('prev'); } });
+    nextBtn.addEventListener('click', () => { if (idx < slides.length - 1) { idx++; render('next'); } });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === ' ') { if (idx < slides.length - 1) { idx++; render('next'); } }
+      if (e.key === 'ArrowLeft') { if (idx > 0) { idx--; render('prev'); } }
+    });
+    render('none');
+  </script>
+</body>
+</html>

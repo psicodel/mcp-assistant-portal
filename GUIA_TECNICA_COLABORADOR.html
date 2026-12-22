@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MCP Assistant — Guía Técnica para Colaboradores</title>
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --card: #121826;
+      --card-2: #0e1420;
+      --border: #232d42;
+      --text: #e6ecf5;
+      --muted: #93a1b8;
+      --accent: #38bdf8;
+      --accent-2: #34d399;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at top right, #132038 0%, var(--bg) 45%);
+      color: var(--text);
+      line-height: 1.65;
+      padding-bottom: 64px;
+    }
+    header {
+      border-bottom: 1px solid var(--border);
+      background: rgba(11, 15, 23, 0.9);
+      backdrop-filter: blur(8px);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .nav {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand { font-weight: 700; color: var(--text); text-decoration: none; font-size: 16px; }
+    .brand span { color: var(--accent); }
+    .nav-links { display: flex; gap: 10px; flex-wrap: wrap; }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 13px;
+      padding: 6px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--card-2);
+    }
+    .nav-links a:hover, .nav-links a.active {
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+    .container {
+      max-width: 1020px;
+      margin: 36px auto 0;
+      padding: 0 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+    .hero {
+      background: rgba(18, 24, 38, 0.92);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 36px 40px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.4);
+    }
+    .tag {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    h1 { font-size: 36px; line-height: 1.15; letter-spacing: -0.02em; margin-bottom: 10px; }
+    h2 { font-size: 22px; color: var(--text); margin-bottom: 14px; }
+    h3 { font-size: 16px; color: var(--accent); margin-bottom: 8px; }
+    p, li { color: #cfd8e6; font-size: 15px; }
+    .meta { color: var(--muted); font-size: 14px; }
+    section.card {
+      background: rgba(18, 24, 38, 0.9);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px 32px;
+    }
+    section.card.highlight { border-color: rgba(52, 211, 153, 0.45); }
+    ul, ol { padding-left: 22px; display: flex; flex-direction: column; gap: 8px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 12px; }
+    .subcard {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+    }
+    code {
+      background: #0b1120;
+      color: var(--accent-2);
+      padding: 2px 6px;
+      border-radius: 5px;
+      font-size: 13px;
+      font-family: Consolas, "Cascadia Code", monospace;
+    }
+    pre {
+      background: #080c14;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      overflow-x: auto;
+      margin-top: 12px;
+    }
+    pre code {
+      background: transparent;
+      padding: 0;
+      color: #dbeafe;
+      font-size: 13.5px;
+      line-height: 1.55;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 12px;
+      font-size: 14px;
+    }
+    th, td {
+      text-align: left;
+      padding: 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th { color: var(--accent); background: var(--card-2); font-weight: 600; }
+    .checklist { list-style: none; padding-left: 0; }
+    .checklist li {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+    .checklist li::before {
+      content: "☐ ";
+      color: var(--accent);
+      font-weight: 700;
+      margin-right: 6px;
+    }
+    @media (max-width: 760px) {
+      .grid-2 { grid-template-columns: 1fr; }
+      .hero, section.card { padding: 22px; }
+      h1 { font-size: 28px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav">
+      <a class="brand" href="PRESENTACION_MCP_ASSISTANT.html">MCP <span>Assistant</span></a>
+      <nav class="nav-links">
+        <a href="PROYECTO_EJECUTIVO_MCP_ASSISTANT.html">Documento Ejecutivo</a>
+        <a class="active" href="GUIA_TECNICA_COLABORADOR.html">Guía Técnica</a>
+        <a href="PRESENTACION_MCP_ASSISTANT.html">Presentación</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="hero">
+      <span class="tag">Onboarding Técnico</span>
+      <h1>MCP Assistant — Guía Técnica para Colaboradores</h1>
+      <p class="meta" style="margin-bottom: 8px; color: #cfd8e6;">Plataforma multiplataforma de adopción escalar en IA: acompaña desde usuarios iniciales hasta desarrolladores avanzados con OpenCode, GitHub Copilot, Antigravity y MCP.</p>
+      <p class="meta"><strong>Documento para:</strong> Desarrolladores / Colaboradores técnicos · <strong>Repositorio local objetivo:</strong> <code>F:\mcp-assistant</code></p>
+    </div>
+
+    <section class="card highlight">
+      <h2>Propósito, Metas y Objetivos</h2>
+      <ul>
+        <li><strong>Razón de ser:</strong> Eliminar la barrera técnica de instalar, mantener y sincronizar manualmente asistentes de desarrollo con IA (<strong>OpenCode</strong>, <strong>GitHub Copilot</strong> y <strong>Antigravity</strong>) y sus servidores <strong>MCP</strong>, permitiendo que cualquier desarrollador, equipo o agencia trabaje con un entorno unificado en minutos y sin errores de configuración.</li>
+        <li><strong>Meta principal:</strong> Construir y comercializar el asistente de escritorio multiplataforma de referencia para la instalación guiada, traducción de esquemas MCP y diagnóstico automático entre las tres plataformas.</li>
+        <li><strong>Objetivos clave:</strong>
+          <ol>
+            <li>Reducir el tiempo de puesta en marcha de un entorno MCP completo de horas a menos de 5 minutos.</li>
+            <li>Garantizar seguridad e integridad mediante descargas oficiales, respaldos automáticos y almacenamiento cifrado de credenciales.</li>
+            <li>Estandarizar perfiles reutilizables para equipos y agencias con un modelo comercial sostenible (Community, Pro y Teams).</li>
+            <li>Operar de forma resiliente y legalmente protegida desde Venezuela hacia el mercado global.</li>
+          </ol>
+        </li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>1. ¿Qué estamos construyendo?</h2>
+      <p>Una aplicación de escritorio multiplataforma (Windows, macOS y Linux) que:</p>
+      <ol>
+        <li>Detecta prerequisitos del sistema (<code>node</code>/<code>npx</code>, <code>python</code>/<code>uv</code>, <code>git</code>, CLIs).</li>
+        <li>Descarga/actualiza <strong>OpenCode</strong>, <strong>GitHub Copilot / VS Code</strong> y <strong>Antigravity</strong> desde sus fuentes oficiales.</li>
+        <li>Mantiene un <strong>registro unificado de servidores MCP</strong> y lo traduce al formato exacto de cada herramienta.</li>
+        <li>Ejecuta <strong>backups automáticos + merge no destructivo</strong> y valida la conexión desde un panel <strong>Doctor</strong>.</li>
+      </ol>
+    </section>
+
+    <section class="card">
+      <h2>2. Stack Técnico</h2>
+      <div class="grid-2">
+        <div class="subcard">
+          <h3>Base de la aplicación</h3>
+          <ul>
+            <li><strong>Shell / Empaquetado:</strong> Tauri 2 (<code>.msi</code>/<code>.exe</code>, <code>.dmg</code>, <code>.AppImage</code>/<code>.deb</code>)</li>
+            <li><strong>Frontend:</strong> React + TypeScript + Vite</li>
+            <li><strong>Backend nativo:</strong> Rust (<code>src-tauri/src/</code>)</li>
+            <li><strong>CI/CD:</strong> GitHub Actions (Windows, macOS y Linux)</li>
+          </ul>
+        </div>
+        <div class="subcard">
+          <h3>Plugins Tauri 2 previstos</h3>
+          <ul>
+            <li><code>tauri-plugin-shell</code> — ejecución controlada de CLIs.</li>
+            <li><code>tauri-plugin-fs</code> — lectura, backup y escritura atómica.</li>
+            <li><code>tauri-plugin-os</code> — detección de SO y arquitectura.</li>
+            <li><code>tauri-plugin-updater</code> — auto-actualización vía GitHub Releases.</li>
+            <li>Llavero del SO (Credential Manager / Keychain / libsecret).</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>3. Configuración del Entorno (Windows, cuidando disco C:)</h2>
+      <p>Como el disco <code>C:</code> suele tener poco espacio, redirige las cachés pesadas al disco <code>F:</code> antes de compilar:</p>
+      <pre><code># Variables de entorno de sesión (o permanentes en Sistema)
+$env:RUSTUP_HOME = "F:\.rustup"
+$env:CARGO_HOME  = "F:\.cargo"
+$env:npm_config_cache = "F:\.npm-cache"</code></pre>
+      <h3 style="margin-top: 18px;">Prerequisitos</h3>
+      <ol>
+        <li><strong>Node.js LTS</strong> (<code>node -v</code>, <code>npm -v</code>)</li>
+        <li><strong>Rust via rustup</strong> (<code>rustc --version</code>, <code>cargo --version</code>)</li>
+        <li><strong>Microsoft C++ Build Tools</strong> (carga <em>Desktop development with C++</em>)</li>
+        <li><strong>WebView2</strong> (incluido en Windows 10/11)</li>
+      </ol>
+    </section>
+
+    <section class="card">
+      <h2>4. Estructura Propuesta del Repositorio</h2>
+      <pre><code>F:\mcp-assistant/
+├── docs/                          # Documentación ejecutiva y técnica
+├── .github/workflows/             # Builds cruzados (Windows, macOS, Linux)
+├── src/                           # Frontend React + TypeScript
+│   ├── components/                # UI reutilizable (tarjetas, consola de logs, toggles)
+│   ├── pages/                     # 4 vistas: Inicio, Wizard, MCPs, Doctor/Backups
+│   └── types/                     # Tipos compartidos del registro unificado
+└── src-tauri/                     # Backend nativo Rust
+    ├── capabilities/              # Permisos explícitos Tauri 2 (mínimo privilegio)
+    ├── tauri.conf.json            # Configuración de app, ventana y bundling
+    └── src/
+        ├── scanner.rs             # Detección de SO, Node, uv, Git y CLIs
+        ├── installer.rs           # Descarga/instalación + stream de logs
+        ├── schema_adapter.rs      # Traductor neutral -> OpenCode / Antigravity / Copilot
+        ├── config_manager.rs      # Backup fechado + merge seguro JSON/JSONC
+        ├── doctor.rs              # Pruebas de conexión MCP y diagnóstico
+        ├── monitor.rs             # Latencia MCP, benchmark de modelos y uso local
+        ├── models_registry.json   # Catálogo por plataforma (tier: free | freemium | paid)
+        └── remote_bridge.rs       # Puente móvil ↔ desktop cifrado (WebSocket/API + 2FA)</code></pre>
+    </section>
+
+    <section class="card">
+      <h2>5. Esquemas de Configuración MCP a Soportar</h2>
+      <p>El corazón del proyecto es traducir un <strong>esquema interno neutral</strong> hacia cada cliente:</p>
+      <table>
+        <thead>
+          <tr><th>Herramienta</th><th>Ruta típica</th><th>Clave raíz</th><th>Particularidades</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>OpenCode</strong></td>
+            <td><code>~/.config/opencode/opencode.jsonc</code> (o raíz del proyecto)</td>
+            <td><code>mcp</code></td>
+            <td>Soporta JSONC (comentarios); campos <code>type: "remote"</code>, <code>url</code>, <code>enabled</code>, <code>headers</code> con <code>{env:VAR}</code></td>
+          </tr>
+          <tr>
+            <td><strong>Antigravity</strong></td>
+            <td><code>~/.gemini/antigravity/mcp_config.json</code> (<code>%USERPROFILE%\.gemini\antigravity\mcp_config.json</code>)</td>
+            <td><code>mcpServers</code></td>
+            <td>En servidores HTTP/remotos suele usar <strong><code>serverUrl</code></strong> en lugar de <code>url</code></td>
+          </tr>
+          <tr>
+            <td><strong>GitHub Copilot / VS Code</strong></td>
+            <td>Config de usuario o workspace de VS Code</td>
+            <td><code>mcp.servers</code> / <code>servers</code></td>
+            <td>Adaptar según <code>stdio</code> o <code>http</code>/<code>sse</code></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="card">
+      <h2>6. Backlog Inicial del MVP (Orden Sugerido)</h2>
+      <ul class="checklist">
+        <li><strong>Scaffold base:</strong> inicializar Tauri 2 + React + TS en <code>F:\mcp-assistant</code>.</li>
+        <li><strong>Módulo <code>scanner.rs</code>:</strong> detectar SO, arquitectura, <code>node</code>, <code>npm</code>, <code>python</code>/<code>uv</code>, <code>git</code>, <code>opencode</code>, <code>code</code>/Copilot y Antigravity.</li>
+        <li><strong>Módulo <code>schema_adapter.rs</code>:</strong> pruebas unitarias de conversión para un servidor MCP <code>stdio</code> y uno <code>remote/http</code> hacia OpenCode y Antigravity.</li>
+        <li><strong>Módulo <code>config_manager.rs</code>:</strong> lectura segura, backup con timestamp (<code>*.bak.YYYYMMDD-HHMMSS</code>) y merge sin borrar claves del usuario.</li>
+        <li><strong>UI de Inicio + Centro MCP:</strong> mostrar estado real detectado y lista de servidores con toggle de sincronización.</li>
+        <li><strong>Módulo <code>doctor.rs</code>:</strong> test básico de conectividad y captura de errores legibles.</li>
+        <li><strong>CI/CD en GitHub Actions:</strong> workflow para generar <code>.msi</code>/<code>.exe</code>, <code>.dmg</code> y <code>.AppImage</code>/<code>.deb</code>.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>7. Reglas de Seguridad y Colaboración</h2>
+      <ol>
+        <li><strong>Nunca sobrescribir configs sin backup previo.</strong></li>
+        <li><strong>No guardar tokens en texto plano</strong> ni subir credenciales al repositorio (usar <code>.env</code> local ignorado y llavero del SO en producción).</li>
+        <li><strong>Descargar instaladores de terceros solo desde URLs oficiales</strong> (no redistribuir binarios ajenos sin permiso).</li>
+        <li><strong>Propiedad intelectual:</strong> acordar por escrito el esquema de propiedad/cesión de derechos (<em>IP Assignment</em>) y participación en el proyecto desde el inicio.</li>
+        <li><strong>UX de recomendaciones no intrusivas:</strong> evitar pop-ups bloqueantes; mostrar consejos de combinación de modelos como tarjetas en Doctor/Monitor, <em>badges</em> discretos en Centro MCP y <em>toasts</em> opcionales solo tras un benchmark o fallo.</li>
+        <li><strong>Capa de seguridad 2FA:</strong> requerir verificación en dos pasos (correo o TOTP) al activar la app/licencia antes de descifrar tokens del llavero local o exponer servidores MCP.</li>
+      </ol>
+    </section>
+  </main>
+</body>
+</html>

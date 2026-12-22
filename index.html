@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Proyecto MCP Assistant — ¿De qué manera quieres participar?</title>
+  <link rel="icon" type="image/svg+xml" href="logo.svg" />
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --card: #121826;
+      --card-2: #0e1420;
+      --border: #232d42;
+      --text: #e6ecf5;
+      --muted: #93a1b8;
+      --accent: #38bdf8;
+      --accent-2: #34d399;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at top right, #132038 0%, var(--bg) 50%);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      line-height: 1.6;
+    }
+    #bg-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0.42;
+    }
+    header, main, footer {
+      position: relative;
+      z-index: 1;
+    }
+    header {
+      border-bottom: 1px solid var(--border);
+      background: rgba(11, 15, 23, 0.9);
+      backdrop-filter: blur(8px);
+    }
+    .nav {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 16px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand { font-weight: 700; color: var(--text); text-decoration: none; font-size: 17px; }
+    .brand span { color: var(--accent); }
+    .nav-links { display: flex; gap: 10px; flex-wrap: wrap; }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 13px;
+      padding: 6px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--card-2);
+    }
+    .nav-links a:hover { color: var(--accent); border-color: var(--accent); }
+    main {
+      flex: 1;
+      max-width: 1080px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 64px 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 32px;
+    }
+    .tag {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      padding: 6px 14px;
+      border-radius: 999px;
+    }
+    h1 {
+      font-size: 52px;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+    }
+    h1 span { color: var(--accent); }
+    .question {
+      font-size: 24px;
+      color: var(--accent-2);
+      font-weight: 600;
+    }
+    .lead {
+      max-width: 720px;
+      font-size: 17px;
+      color: var(--muted);
+    }
+    .grid-3 {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin-top: 8px;
+    }
+    .card {
+      background: rgba(18, 24, 38, 0.92);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px 24px;
+      text-align: left;
+      text-decoration: none;
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+    }
+    .card.highlight { border-color: rgba(52, 211, 153, 0.45); }
+    .card.highlight:hover { border-color: var(--accent-2); }
+    .card h2 { font-size: 20px; color: var(--text); }
+    .card p { font-size: 14.5px; color: var(--muted); flex: 1; }
+    .cta {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--accent);
+    }
+    .card.highlight .cta { color: var(--accent-2); }
+    .steps-bar {
+      width: 100%;
+      max-width: 980px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin: 4px 0 10px;
+    }
+    .step-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      background: rgba(18, 24, 38, 0.88);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 14px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .step-item:last-child {
+      border-color: rgba(52, 211, 153, 0.45);
+    }
+    .step-item small {
+      font-weight: 400;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    .step-ill {
+      width: 88px;
+      height: 76px;
+      color: var(--accent);
+    }
+    .step-item:last-child .step-ill {
+      color: var(--accent-2);
+    }
+    @media (max-width: 820px) {
+      .steps-bar { grid-template-columns: repeat(2, 1fr); }
+    }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 18px 24px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    @media (max-width: 820px) {
+      .grid-3 { grid-template-columns: 1fr; }
+      h1 { font-size: 36px; }
+      .question { font-size: 20px; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="bg-canvas"></canvas>
+  <header>
+    <div class="nav">
+      <a class="brand" href="index.html" style="display: inline-flex; align-items: center; gap: 10px;">
+        <img src="logo.svg" alt="MCP Assistant logo" width="28" height="28" style="border-radius: 7px;" />
+        MCP <span>Assistant</span>
+      </a>
+      <nav class="nav-links">
+        <a href="PROYECTO_EJECUTIVO_MCP_ASSISTANT.html">Documento Ejecutivo</a>
+        <a href="GUIA_TECNICA_COLABORADOR.html">Guía Técnica</a>
+        <a href="PRESENTACION_MCP_ASSISTANT.html">Presentación</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <img src="logo.svg" alt="MCP Assistant logo" width="76" height="76" style="border-radius: 18px; box-shadow: 0 12px 32px rgba(56, 189, 248, 0.22);" />
+    <span class="tag">De Inicio a Nivel Avanzado en IA</span>
+    <h1 style="font-size: 40px; max-width: 980px; text-wrap: balance;"><span>MCP Assistant</span><br/><span style="color: var(--text); font-size: 30px; font-weight: 600;">Instala, Configura y Domina <span style="white-space: nowrap;">tu Ecosistema Unificado de IA</span></span></h1>
+    <p class="question">¿De qué manera quieres participar?</p>
+    <p class="lead" style="text-wrap: balance;">
+      Escritorio y control remoto en un solo lugar: combina <strong>OpenCode</strong>, <strong>GitHub Copilot</strong> y <strong>Antigravity</strong> con servidores <strong>MCP</strong> para delegar cada tarea según su potencial <span style="white-space: nowrap;">y optimizar tus cuotas.</span>
+    </p>
+    <p style="max-width: 780px; margin: 2px 0 6px; padding: 12px 20px; border-left: 3px solid var(--accent-2); background: rgba(52, 211, 153, 0.08); border-radius: 0 10px 10px 0; color: #e6ecf5; font-size: 15.5px; line-height: 1.5; text-wrap: balance;">
+      “Esta herramienta soluciona el problema del gasto desmedido en suscripciones, ofreciendo un retorno claro y convirtiéndose en un producto altamente comercializable.”
+    </p>
+
+    <div class="steps-bar" aria-label="Flujo en cuatro pasos">
+      <div class="step-item">
+        <svg class="step-ill" viewBox="0 0 88 76" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="28" cy="20" r="8"/>
+          <path d="M16 52c0-10 5-16 12-16s12 6 12 16"/>
+          <rect x="46" y="18" width="28" height="22" rx="3"/>
+          <path d="M60 23v10m-4-4l4 4 4-4"/>
+          <path d="M40 52h36"/>
+        </svg>
+        <span>1. Descargar</span>
+        <small>Obtén el instalador oficial</small>
+      </div>
+      <div class="step-item">
+        <svg class="step-ill" viewBox="0 0 88 76" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="26" cy="20" r="8"/>
+          <path d="M14 52c0-10 5-16 12-16s12 6 12 16"/>
+          <rect x="46" y="18" width="28" height="22" rx="3"/>
+          <path d="M54 29l4 4 9-9"/>
+          <path d="M40 52h36"/>
+        </svg>
+        <span>2. Instalar</span>
+        <small>Asistente en un clic</small>
+      </div>
+      <div class="step-item">
+        <svg class="step-ill" viewBox="0 0 88 76" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="26" cy="20" r="8"/>
+          <path d="M14 52c0-10 5-16 12-16s12 6 12 16"/>
+          <circle cx="60" cy="29" r="9"/>
+          <path d="M60 16v4m0 18v4M47 29h4m18 0h4m-22-9l3 3m12 12l3 3m0-18l-3 3M54 35l-3 3"/>
+          <path d="M40 52h36"/>
+        </svg>
+        <span>3. Configurar</span>
+        <small>Deja que ajuste todo</small>
+      </div>
+      <div class="step-item">
+        <svg class="step-ill" viewBox="0 0 88 76" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="28" cy="20" r="8"/>
+          <path d="M16 52c0-10 5-16 12-16s12 6 12 16"/>
+          <path d="M36 32l8-6"/>
+          <rect x="46" y="18" width="28" height="22" rx="3"/>
+          <path d="M55 29l10 6v-12z"/>
+          <path d="M40 52h36"/>
+        </svg>
+        <span>4. Trabajar</span>
+        <small>Productividad desde el día 1</small>
+      </div>
+    </div>
+
+    <div class="grid-3">
+      <a class="card highlight" href="PROYECTO_EJECUTIVO_MCP_ASSISTANT.html">
+        <h2>Inversionistas</h2>
+        <p>Visión de negocio, datos reales de mercado 2025–2026, segmentación, modelo de ingresos, marco legal y cronograma de inversión por hitos.</p>
+        <span class="cta">Abrir Documento Ejecutivo →</span>
+      </a>
+
+      <a class="card" href="GUIA_TECNICA_COLABORADOR.html">
+        <h2>Desarrolladores</h2>
+        <p>Stack Tauri 2 + React + Rust, arquitectura modular, esquemas MCP, puente remoto con 2FA y checklist del MVP.</p>
+        <span class="cta">Abrir Guía Técnica →</span>
+      </a>
+
+      <a class="card" href="PRESENTACION_MCP_ASSISTANT.html">
+        <h2>Presentación de Junta</h2>
+        <p>Resumen interactivo de 10 diapositivas pensado para reuniones conjuntas entre inversionistas y equipo técnico.</p>
+        <span class="cta">Ver Presentación →</span>
+      </a>
+    </div>
+  </main>
+
+  <footer>
+    Proyecto MCP Assistant · Portal de Documentación y Participación · Creado por
+    <a href="https://vicentealeman.netlify.app" target="_blank" rel="noopener noreferrer" style="color: var(--accent); text-decoration: none; border-bottom: 1px solid rgba(56, 189, 248, 0.35);">Vicente Alemán</a>
+  </footer>
+
+  <script>
+    const canvas = document.getElementById('bg-canvas');
+    const ctx = canvas.getContext('2d');
+    let w, h, nodes;
+
+    function resize() {
+      w = canvas.width = window.innerWidth;
+      h = canvas.height = window.innerHeight;
+      const count = Math.min(55, Math.floor((w * h) / 22000));
+      nodes = Array.from({ length: count }, () => ({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        vx: (Math.random() - 0.5) * 0.35,
+        vy: (Math.random() - 0.5) * 0.35,
+        r: Math.random() * 1.8 + 1.2
+      }));
+    }
+
+    function draw() {
+      ctx.clearRect(0, 0, w, h);
+      for (let i = 0; i < nodes.length; i++) {
+        const a = nodes[i];
+        a.x += a.vx;
+        a.y += a.vy;
+        if (a.x < 0 || a.x > w) a.vx *= -1;
+        if (a.y < 0 || a.y > h) a.vy *= -1;
+
+        ctx.beginPath();
+        ctx.arc(a.x, a.y, a.r, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(56, 189, 248, 0.75)';
+        ctx.fill();
+
+        for (let j = i + 1; j < nodes.length; j++) {
+          const b = nodes[j];
+          const dx = a.x - b.x;
+          const dy = a.y - b.y;
+          const dist = Math.hypot(dx, dy);
+          if (dist < 145) {
+            ctx.beginPath();
+            ctx.moveTo(a.x, a.y);
+            ctx.lineTo(b.x, b.y);
+            ctx.strokeStyle = `rgba(52, 211, 153, ${(1 - dist / 145) * 0.28})`;
+            ctx.lineWidth = 1;
+            ctx.stroke();
+          }
+        }
+      }
+      requestAnimationFrame(draw);
+    }
+
+    window.addEventListener('resize', resize);
+    resize();
+    draw();
+  </script>
+</body>
+</html>
