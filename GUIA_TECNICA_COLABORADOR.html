@@ -269,7 +269,12 @@ $env:npm_config_cache = "F:\.npm-cache"</code></pre>
         ├── doctor.rs              # Pruebas de conexión MCP y diagnóstico
         ├── monitor.rs             # Latencia MCP, benchmark de modelos y uso local
         ├── models_registry.json   # Catálogo por plataforma (tier: free | freemium | paid)
-        └── remote_bridge.rs       # Puente móvil ↔ desktop cifrado (WebSocket/API + 2FA)</code></pre>
+        ├── secrets_vault.rs       # Bóveda cifrada en llavero del SO (sin texto plano)
+        ├── remote_bridge.rs       # Puente móvil ↔ desktop cifrado (WebSocket/API + 2FA)
+        └── connectors/            # Adaptadores aislados y versionados (Adapter Pattern)
+            ├── mod.rs             # Contrato único: detect, auth, health, refresh, execute
+            ├── middleware.rs      # Normalización de errores y sanitización de logs
+            └── google_flow/       # Ejemplo: conector de video aislado (puente/parche)</code></pre>
     </section>
 
     <section class="card">
@@ -325,6 +330,43 @@ $env:npm_config_cache = "F:\.npm-cache"</code></pre>
         <li><strong>UX de recomendaciones no intrusivas:</strong> evitar pop-ups bloqueantes; mostrar consejos de combinación de modelos como tarjetas en Doctor/Monitor, <em>badges</em> discretos en Centro MCP y <em>toasts</em> opcionales solo tras un benchmark o fallo.</li>
         <li><strong>Capa de seguridad 2FA:</strong> requerir verificación en dos pasos (correo o TOTP) al activar la app/licencia antes de descifrar tokens del llavero local o exponer servidores MCP.</li>
       </ol>
+    </section>
+
+    <section class="card highlight">
+      <h2>8. Arquitectura de Adaptadores, Normalización y Blindaje de Claves API</h2>
+      <p>Pensada para absorber servicios complejos o con autenticación no estándar (como plataformas de video tipo <strong>Google Flow</strong> que hoy requieren puentes o parches) sin comprometer el núcleo de la aplicación ni exponer credenciales.</p>
+      <table>
+        <thead>
+          <tr><th>Capa</th><th>Responsabilidad</th><th>Beneficio clave</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>1. Bóveda cifrada (<code>secrets_vault.rs</code>)</strong></td>
+            <td>Guardar claves API exclusivamente en <strong>Windows Credential Manager</strong>, <strong>macOS Keychain</strong> o <strong>Linux Secret Service</strong> e inyectarlas en memoria solo al ejecutar el proceso.</td>
+            <td>Cero API keys en texto plano dentro de <code>opencode.jsonc</code>, <code>mcp_config.json</code> o carpetas de proyectos.</td>
+          </tr>
+          <tr>
+            <td><strong>2. Contrato único de conector (Adapter Pattern)</strong></td>
+            <td>Todo servicio implementa las mismas 5 operaciones: <code>detect()</code>, <code>authenticate()</code>, <code>health_check()</code>, <code>refresh()</code> y <code>execute()</code>.</td>
+            <td>Permite encapsular parches reutilizables (ej. <code>connectors/google_flow/</code>) sin acoplarlos al núcleo ni a otros conectores.</td>
+          </tr>
+          <tr>
+            <td><strong>3. Middleware normalizador</strong></td>
+            <td>Traduce errores y respuestas heterogéneas de cada proveedor a estados estándar: <code>OK</code>, <code>TOKEN_EXPIRED</code>, <code>NEEDS_REAUTH</code>, <code>RATE_LIMITED</code>, <code>BRIDGE_REQUIRED</code>.</td>
+            <td>El Panel Doctor muestra diagnósticos uniformes y acciones en 1 clic (renovar, reautenticar o revocar).</td>
+          </tr>
+          <tr>
+            <td><strong>4. Etiquetado de estabilidad y aislamiento</strong></td>
+            <td>Clasificar conectores en <strong>Estable</strong> (API oficial / OAuth2) o <strong>Experimental</strong> (puentes, cookies o parches), ejecutándolos con mínimo privilegio y sin acceso a otros repositorios.</td>
+            <td>Si un servicio externo cambia su login, solo se actualiza su módulo sin romper el resto del entorno.</td>
+          </tr>
+          <tr>
+            <td><strong>5. Sanitización de logs</strong></td>
+            <td>Filtrar y enmascarar automáticamente tokens, cookies, <em>headers</em> <code>Authorization</code> y claves API antes de escribir logs o mostrar detalles en pantalla.</td>
+            <td>Previene filtraciones accidentales al depurar o compartir capturas de soporte.</td>
+          </tr>
+        </tbody>
+      </table>
     </section>
   </main>
 </body>
